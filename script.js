@@ -37,13 +37,34 @@ document.addEventListener("DOMContentLoaded", function() {
     reveal();
 });
 
-// Simple mobile menu toggle placeholder
+// Mobile menu toggle
 const burger = document.querySelector('.burger');
-const nav = document.querySelector('.nav-links');
+const navLinks = document.querySelector('.nav-links');
+
+function closeMenu() {
+    navLinks.classList.remove('nav-active');
+    burger.classList.remove('toggle');
+    document.body.classList.remove('nav-open');
+}
 
 if (burger) {
     burger.addEventListener('click', () => {
-        nav.classList.toggle('nav-active');
+        const isOpen = navLinks.classList.toggle('nav-active');
         burger.classList.toggle('toggle');
+        document.body.classList.toggle('nav-open', isOpen);
+    });
+
+    // Close menu when a nav link is clicked
+    navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', closeMenu);
+    });
+
+    // Close menu when tapping outside
+    document.addEventListener('click', (e) => {
+        if (navLinks.classList.contains('nav-active') &&
+            !navLinks.contains(e.target) &&
+            !burger.contains(e.target)) {
+            closeMenu();
+        }
     });
 }
